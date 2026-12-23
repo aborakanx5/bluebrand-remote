@@ -14,3 +14,4 @@ ok=1; chk(){ grep -q "$1" "$2" || { echo "::error::ما انطبق التعدي�
 chk 'applicationId "sa.bluebrand.remote"' $A/build.gradle; chk 'android:label="BlueBrand Remote"' $M/AndroidManifest.xml; chk 'scheme="bluebrandremote"' $M/AndroidManifest.xml; chk 'BlueBrand Remote' $M/res/values/strings.xml; chk 'DEFAULT_NOTIFY_TITLE = "BlueBrand' $K/MainService.kt
 ! grep -q '"RustDesk"' $M/AndroidManifest.xml || ok=0
 [ $ok = 1 ] && echo "BlueBrand android patch OK"
+for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do for f in ic_launcher ic_launcher_foreground ic_launcher_background ic_launcher_monochrome; do [ -f flutter/android/app/src/main/res/mipmap-$d/$f.png ] || { echo "::error::ناقص mipmap-$d/$f.png"; exit 1; }; done; done
